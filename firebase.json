@@ -1,0 +1,33 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "flutter_findit/build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "findit-5880b",
+          "configurations": {
+            "android": "1:312808531481:android:55485cb2cd9502cb716c88",
+            "ios": "1:312808531481:ios:5f4f1e52c4877385716c88",
+            "web": "1:312808531481:web:a1eea10c2a6bf4ff716c88"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Node / Vite
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Flutter / Dart / IDE / Build caches (root and nested flutter_findit)
+**/.dart_tool/
+**/build/
+**/.firebase/
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/.widget_preview/
+**/.idea/
+**/*.iml
+**/app.*.symbols
+**/*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+/flutter_findit/android/app/debug
+/flutter_findit/android/app/profile
+/flutter_findit/android/app/release
+
+# Local signing / secrets
+**/*.jks
+**/*.keystore
+**/key.properties

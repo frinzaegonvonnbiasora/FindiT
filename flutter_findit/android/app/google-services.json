@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "312808531481",
+    "project_id": "findit-5880b",
+    "storage_bucket": "findit-5880b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:312808531481:android:55485cb2cd9502cb716c88",
+        "android_client_info": {
+          "package_name": "com.findit.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "312808531481-67ljd58kh2ntk3r8gg21ase4vo7rjgqd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.findit.app",
+            "certificate_hash": "29adeb7ffa3a30f7f7644c786b0e2e4959222044"
+          }
+        },
+        {
+          "client_id": "312808531481-elcpmll9l1r154mrnn89kkipg75i10lq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjxY_ZycWJgV73vT3JHf5_bECAFgC8c7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "312808531481-elcpmll9l1r154mrnn89kkipg75i10lq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "312808531481-3up80aaobujdd147pgibo7k3hva13v4k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.findit.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

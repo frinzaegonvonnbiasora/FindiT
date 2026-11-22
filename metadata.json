@@ -1,0 +1,6 @@
+{
+  "name": "FindIT — Campus Lost & Found Platform",
+  "description": "Centralized campus Lost and Found web and mobile application with lifecycle tracking, real-time search, and full Flutter 3 & Firebase architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

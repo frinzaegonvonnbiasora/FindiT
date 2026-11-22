@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Campus student, faculty, or staff member profile",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full legal or preferred campus name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified university email address"
+        },
+        "studentOrStaffId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "description": "University student or employee ID number"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Academic department or administrative unit"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Optional profile avatar URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account registration timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "studentOrStaffId",
+        "department",
+        "createdAt"
+      ]
+    },
+    "Item": {
+      "title": "Item",
+      "description": "Lost or found campus belonging report with full lifecycle status",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique Firestore document identifier"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Concise title of the lost or found item"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Detailed physical description, distinguishing marks, and circumstances"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["lost", "found"],
+          "description": "Initial report classification"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electronics",
+            "Wallets/IDs",
+            "Books/Notes",
+            "Clothing",
+            "Keys",
+            "Others"
+          ],
+          "description": "Campus item taxonomy category"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Campus building, floor, or landmark"
+        },
+        "dateLostOrFound": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time when the item was lost or found"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Firebase Storage download URL for item photograph"
+        },
+        "contactInfo": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Campus email or phone number for recovery coordination"
+        },
+        "reportedByUserId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who submitted the report"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the reporting user"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["lost", "found", "claimed", "returned"],
+          "description": "Current lifecycle state of the item"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial report creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent status or detail update"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "type",
+        "category",
+        "location",
+        "dateLostOrFound",
+        "imageUrl",
+        "contactInfo",
+        "reportedByUserId",
+        "reporterName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores campus user profiles indexed by Firebase Auth UID"
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/Item" },
+      "description": "Stores public lost and found item reports across the campus"
+    }
+  }
+}
